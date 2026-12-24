@@ -18,6 +18,7 @@ STATUSES = {
 
 class ProjectCard(QFrame):
 
+    open_requested = Signal(int)
     edit_requested = Signal(int)
     delete_requested = Signal(int)
 
@@ -101,10 +102,19 @@ class ProjectCard(QFrame):
         # Кнопки
         buttons = QHBoxLayout()
 
+
+        open_button = QPushButton("Открыть")
         edit_button = QPushButton("Редактировать")
         delete_button = QPushButton("Удалить")
 
+        open_button.setObjectName("primary")
         delete_button.setObjectName("danger")
+
+        open_button.clicked.connect(
+            lambda: self.open_requested.emit(
+            self.project_id
+            )
+        )
 
         edit_button.clicked.connect(
             lambda: self.edit_requested.emit(
@@ -119,6 +129,7 @@ class ProjectCard(QFrame):
         )
 
         buttons.addStretch()
+        buttons.addWidget(open_button)
         buttons.addWidget(edit_button)
         buttons.addWidget(delete_button)
 

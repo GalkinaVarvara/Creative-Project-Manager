@@ -1,5 +1,7 @@
 import asyncio
 
+from app.project_window import ProjectWindow
+
 from qasync import asyncSlot
 
 from PySide6.QtWidgets import (
@@ -272,6 +274,9 @@ class MainWindow(QMainWindow):
                     {"cost": 0, "progress": 0}
                 )
             )
+            card.open_requested.connect(
+                self.open_project
+            )
 
             card.edit_requested.connect(
                 self.edit_project
@@ -502,6 +507,47 @@ class MainWindow(QMainWindow):
 
             QMessageBox.critical(
                 self, "Ошибка удаления", str(error)
+            )
+
+        finally:
+            self.set_busy(False)
+    @asyncSlot(int)
+    async def open_project(self, project_id):
+
+        if self.busy:
+            return
+
+        self.set_busy(True)
+
+        try:
+
+            dialog = ProjectWindow(
+                project_id, self
+            )
+
+            await dialog.load_data()
+
+            finished = asyncio.get_running_loop().create_future()
+
+            def on_finished(result):
+
+                if not finished.done():
+                    finished.set_result(result)
+
+            dialog.finished.connect(on_finished)
+
+            dialog.open()
+
+            await finished
+
+            await self.load_data()
+
+        except Exception as error:
+
+            QMessageBox.critical(
+                self,
+                "Ошибка открытия проекта",
+                str(error)
             )
 
         finally:

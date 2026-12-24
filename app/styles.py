@@ -103,4 +103,51 @@ QScrollBar::handle:vertical {
     background-color: #CFC3DE;
     border-radius: 5px;
 }
+
+  QTabWidget::pane {
+    background-color: #FFFFFF;
+    border: 1px solid #E5DFED;
+    border-radius: 8px;
+}
+
+QTabBar::tab {
+    background-color: #EFEBF6;
+    padding: 12px 25px;
+    margin-right: 4px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+QTabBar::tab:selected {
+    background-color: #DAD0EB;
+    color: #604580;
+}
+
+QTableWidget, QListWidget {
+    background-color: #FFFFFF;
+    border: 1px solid #E5DFED;
+    border-radius: 8px;
+    padding: 5px;
+    selection-background-color: #DED3EF;
+    selection-color: #39343F;
+    gridline-color: #EFEBF6;
+}
+
+QHeaderView::section {
+    background-color: #EFEBF6;
+    padding: 10px;
+    border: none;
+    font-weight: bold;
+}
+
+QListWidget::item {
+    padding: 12px;
+    border-bottom: 1px solid #EFEBF6;
+}
+
+QListWidget::item:selected {
+    background-color: #DED3EF;
+    color: #39343F;
+}
+
 """
