@@ -1,36 +1,30 @@
+import sys
 import asyncio
 
-from services import project_service
-from services import data_service
+from PySide6.QtWidgets import QApplication
+from qasync import QEventLoop
+
+from app.menu import MainWindow
+from app.styles import STYLE
 
 
-async def main():
-    print("Creative Projects Manager")
+def main():
 
-    projects, categories, materials = await asyncio.gather(
-        project_service.get_all_projects(),
-        data_service.get_categories(),
-        data_service.get_materials()
-    )
+    app = QApplication(sys.argv)
+    app.setStyleSheet(STYLE)
 
-    print("Проекты:", projects)
-    print("Категории:", categories)
-    print("Материалы:", materials)
+    loop = QEventLoop(app)
+    asyncio.set_event_loop(loop)
 
-    if projects:
-        project_id = projects[0][0]
+    window = MainWindow()
+    window.show()
 
-        details = await data_service.get_project_details(
-            project_id
-        )
+    app.aboutToQuit.connect(loop.stop)
 
-        statistics = await project_service.get_project_statistics(
-            project_id
-        )
-
-        print("Данные проекта:", details)
-        print("Статистика:", statistics)
+    with loop:
+        loop.create_task(window.load_data())
+        loop.run_forever()
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
